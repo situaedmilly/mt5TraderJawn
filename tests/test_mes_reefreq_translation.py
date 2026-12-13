@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal as D
 from app.mes_reefreq import MES_CONTRACT, PairObservation, translate_spy_level
+from app.mes_reefreq.translation import translate_spy_displacement
 from app.mes_reefreq.translation import mes_move_value_usd, mes_tick_value_usd
 
 class TestMESContract(unittest.TestCase):
@@ -25,6 +26,16 @@ class TestMESContract(unittest.TestCase):
         self.assertEqual(result.mes_level_tick_aligned % D("0.25"), D("0"))
         self.assertFalse(result.provenance["fixed_10_to_1_assumption"])
         self.assertFalse(result.provenance["execution_authority"])
+
+    def test_two_dollar_spy_hypothesis_maps_with_observed_local_scale(self):
+        result = translate_spy_displacement(D("2"), self.pair())
+        self.assertEqual(result.mes_displacement_unrounded, D("2") * D("6050") / D("600"))
+        self.assertEqual(result.mes_displacement_tick_aligned % D("0.25"), D("0"))
+        self.assertFalse(result.provenance["is_prediction"])
+
+    def test_rejects_zero_displacement(self):
+        with self.assertRaises(ValueError):
+            translate_spy_displacement(D("0"), self.pair())
 
     def test_rejects_naive_timestamp(self):
         with self.assertRaises(ValueError):
