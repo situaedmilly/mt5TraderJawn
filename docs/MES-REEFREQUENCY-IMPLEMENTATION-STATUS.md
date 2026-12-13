@@ -8,7 +8,8 @@
 
 - CME MES contract constants: $5/point, 0.25-point tick, $1.25/tick.
 - Timezone-aware paired SPY/MES observation contract with independent source timestamps, explicit skew tolerance, source labels, and MES contract month; translation rejects unsynchronized pairs.
-- Local paired-price-ratio translation; no fixed 10:1 assumption; unrounded and tick-aligned results retained.
+- Local paired-price-ratio translation; no fixed 10:1 assumption; independent source timestamps and explicit skew tolerance are enforced before translation.
+- SPY displacement-to-MES point translation accepts an explicit displacement input; the historical ~$2 SPY observation can be measured without hardcoding it as a MES target or prediction.
 - Independent SPY/MES timestamp-skew gate with explicit tolerance and fail-closed result.
 - Cash-index/MES basis measurement requiring source provenance, contract month, matching session IDs, and bounded timestamp skew.
 - Explicit MES contract-window selector; rejects schedule gaps, overlaps, naive timestamps, and contracts at/past last trade. Schedule dates must be supplied from authoritative reference data.
