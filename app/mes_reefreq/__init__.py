@@ -9,6 +9,7 @@ from .basis import BasisObservation, BasisResult, measure_mes_basis
 from .events import EventKind, StructuralObservation, EventAssessment, assess_structural_sequence
 from .outcomes import PriceSample, FirstPassageResult, evaluate_first_passage
 from .marketdata import Instrument, MarketEventType, MarketDataRecord, validate_market_batch
+from .contracts import ContractWindow, ContractSelection, select_mes_contract
 
 __all__ = [
     "MES_CONTRACT", "PairObservation", "TranslationResult", "translate_spy_level",
@@ -17,4 +18,5 @@ __all__ = [
     "EventKind", "StructuralObservation", "EventAssessment", "assess_structural_sequence",
     "PriceSample", "FirstPassageResult", "evaluate_first_passage",
     "Instrument", "MarketEventType", "MarketDataRecord", "validate_market_batch",
+    "ContractWindow", "ContractSelection", "select_mes_contract",
 ]
