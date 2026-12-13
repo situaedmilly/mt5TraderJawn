@@ -17,8 +17,8 @@ class ContractWindow:
                 raise ValueError(f"{label} must be timezone-aware")
         if not self.effective_from < self.effective_until:
             raise ValueError("effective window must be non-empty")
-        if self.last_trade_at <= self.effective_from:
-            raise ValueError("last_trade_at must follow effective_from")
+        if not self.effective_from < self.last_trade_at < self.effective_until:
+            raise ValueError("last_trade_at must fall inside the effective window")
 
 @dataclass(frozen=True)
 class ContractSelection:
