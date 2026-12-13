@@ -1,7 +1,7 @@
 # MES REEFREQUENCY — Implementation Status
 
-**Candidate:** v0.1 research implementation  
-**Branch:** `mes-reefreq/research-v0.1`  
+**Candidate:** v0.1 research implementation
+**Branch:** `mes-reefreq/research-v0.1`
 **Scope:** MES contract constants, SPY/MES translation, timestamp synchronization, cash-index basis, structural event assessment, first-passage outcome ledger, tick alignment, and deterministic tests.
 
 ## Implemented
