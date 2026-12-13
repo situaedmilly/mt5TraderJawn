@@ -34,7 +34,8 @@ def measure_mes_basis(item: BasisObservation) -> BasisResult:
         raise ValueError("max_skew_ms cannot be negative")
     if not all(x.strip() for x in (item.contract_month, item.index_source, item.mes_source, item.session_id_index, item.session_id_mes)):
         raise ValueError("contract, source, and session provenance are required")
-    skew = Decimal(str(abs((item.observed_at_index - item.observed_at_mes).total_seconds()) * 1000))
+    delta = abs(item.observed_at_index - item.observed_at_mes)
+    skew = Decimal(delta.days * 86_400_000 + delta.seconds * 1_000) + Decimal(delta.microseconds) / Decimal(1_000)
     if item.session_id_index != item.session_id_mes:
         return BasisResult(False, None, skew, "session_mismatch", item.contract_month)
     if skew > item.max_skew_ms:
