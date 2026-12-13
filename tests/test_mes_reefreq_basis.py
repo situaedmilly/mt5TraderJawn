@@ -10,12 +10,12 @@ class TestMESBasis(unittest.TestCase):
     def test_measures_basis_in_index_points(self):
         result = measure_mes_basis(self.item())
         self.assertTrue(result.accepted)
-        self.assertEqual(result.basis_points, D("1.25"))
+        self.assertEqual(result.basis_index_points, D("1.25"))
     def test_rejects_session_mismatch(self):
         result = measure_mes_basis(self.item(session_mes="ETH"))
         self.assertFalse(result.accepted)
         self.assertEqual(result.reason, "session_mismatch")
-        self.assertIsNone(result.basis_points)
+        self.assertIsNone(result.basis_index_points)
     def test_rejects_timestamp_skew(self):
         result = measure_mes_basis(self.item(delta_ms=51))
         self.assertFalse(result.accepted)
