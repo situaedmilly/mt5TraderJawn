@@ -22,6 +22,7 @@
 - Databento provider preflight scaffold: injected gateway, dataset metadata, explicit symbol resolution, exact-scope entitlement evidence, and fail-closed readiness. No SDK import or provider connection.
 - Local append-only JSONL raw-event journal with SHA-256 hash chain, duplicate-ID rejection, fsync, and integrity verification. Not an independently witnessed custody service.
 - Immutable research protocol requires explicit event parameters, recurrence window, minimum sample count, target/adverse distances, outcome horizon, session scope, validity window, and source reference. A canonical SHA-256 digest binds the declared parameter set; no detector defaults or strategy signal authority are provided.
+- Protocol-bound recurrence runner now validates each observation against the frozen protocol instrument, event signature, target/adverse thresholds, units, session scope, and validity interval; it returns the exact protocol digest alongside recurrence summaries. Independent calls to the lower-level analyzer remain available for generic statistical use, but protocol evaluation uses the bound runner.
 - Provenance metadata and explicit `execution_authority: false`.
 
 ## Doctrine preserved
@@ -36,7 +37,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 - Basis measurement exists, but no roll/basis history, carry model, or roll-adjustment policy has been validated.
 - Recurrence calculation is implemented, but no real observations have been ingested; therefore no empirical recurrence rates, validated MES signals, backtest, or expectancy results exist.
 - No order proposal, execution, or prop-firm adapter.
-- Latest isolated local verification: 62/62 MES REEFREQUENCY tests passed; `compileall` and `git diff --check` passed. Full repository unittest discovery: 62 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
+- Latest isolated local verification: 67/67 MES REEFREQUENCY tests passed; `compileall` and `git diff --check` passed. Full repository unittest discovery: 67 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
 
 ## Next engineering gates
 

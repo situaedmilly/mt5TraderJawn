@@ -15,6 +15,7 @@ from .pairing import pair_spy_mes, pair_spx_mes_basis
 from .provider import (DatasetDescriptor, SymbolResolution, EntitlementState, Entitlement, ProviderRequest, ProviderPreflight, DatabentoAdapter)
 from .raw_journal import JournalReceipt, RawEventJournal
 from .protocol import ProtocolParameter, ResearchProtocol
+from .protocol_analysis import ProtocolRecurrenceResult, analyze_protocol_recurrence
 
 __all__ = [
     "MES_CONTRACT", "PairObservation", "TranslationResult", "DisplacementTranslation", "translate_spy_level", "translate_spy_displacement",
@@ -29,4 +30,5 @@ __all__ = [
     "DatasetDescriptor", "SymbolResolution", "EntitlementState", "Entitlement", "ProviderRequest", "ProviderPreflight", "DatabentoAdapter",
     "JournalReceipt", "RawEventJournal",
     "ProtocolParameter", "ResearchProtocol",
+    "ProtocolRecurrenceResult", "analyze_protocol_recurrence",
 ]
