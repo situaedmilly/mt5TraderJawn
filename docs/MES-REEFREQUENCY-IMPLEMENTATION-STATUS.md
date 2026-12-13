@@ -11,6 +11,7 @@
 - Local paired-price-ratio translation; no fixed 10:1 assumption; unrounded and tick-aligned results retained.
 - Independent SPY/MES timestamp-skew gate with explicit tolerance and fail-closed result.
 - Cash-index/MES basis measurement requiring source provenance, contract month, matching session IDs, and bounded timestamp skew.
+- Explicit MES contract-window selector; rejects schedule gaps, overlaps, naive timestamps, and contracts at/past last trade. Schedule dates must be supplied from authoritative reference data.
 - Evidence-only structural event model: TOUCH, BREAK, ACCEPTANCE, WALL_WEAKENING, CORRIDOR_OPEN, DISPLACEMENT, plus REJECTION, RECLAIM, RESET vocabulary.
 - Sequence assessment detects incomplete, out-of-order, and contradictory-direction observations; it does not emit a trade signal.
 - First-passage outcome ledger measures target-first, adverse-first, or unresolved outcomes from ordered price samples using explicitly supplied thresholds. Captures MFE, MAE, actual samples examined, and passage evidence ID. OHLC intrabar order is not inferred.
@@ -26,7 +27,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 
 - No actual paired market observations ingested; no data vendor or brokerage feed connected.
 - No SPY options chain or depth feed connected.
-- No session calendar or active-contract selector; contract month and session IDs are supplied explicitly by a future adapter.
+- Contract-window selection is implemented, but no exchange calendar source is connected; schedule dates, session IDs, and active-contract metadata must be ingested from authoritative reference data.
 - Basis measurement exists, but no roll/basis history, carry model, or roll-adjustment policy has been validated.
 - No recurrence statistics, validated MES signal rules, backtest, or expectancy results.
 - No order proposal, execution, or prop-firm adapter.
@@ -35,6 +36,6 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 ## Next engineering gates
 
 1. Founder-controlled provider credential/license gate: establish Databento access and confirm dataset entitlements; then ingest a small SPY, SPX, and active-MES sample.
-2. Implement source-specific session calendar and explicit contract-roll handling.
+2. Connect authoritative exchange session/contract reference data to populate the contract-window selector and validate roll transitions.
 3. Recontact exact original SPYGLITCH event thresholds and recurrence windows before implementing a detector; do not invent them.
 4. Execute deterministic tests locally, then out-of-sample research including commissions, fees, slippage, and realistic fills.
