@@ -11,6 +11,7 @@ from .outcomes import PriceSample, FirstPassageResult, evaluate_first_passage
 from .marketdata import Instrument, MarketEventType, MarketDataRecord, validate_market_batch
 from .contracts import ContractWindow, ContractSelection, select_mes_contract
 from .recurrence import RecurrenceObservation, RecurrenceSummary, analyze_recurrence
+from .pairing import pair_spy_mes, pair_spx_mes_basis
 
 __all__ = [
     "MES_CONTRACT", "PairObservation", "TranslationResult", "DisplacementTranslation", "translate_spy_level", "translate_spy_displacement",
@@ -21,4 +22,5 @@ __all__ = [
     "Instrument", "MarketEventType", "MarketDataRecord", "validate_market_batch",
     "ContractWindow", "ContractSelection", "select_mes_contract",
     "RecurrenceObservation", "RecurrenceSummary", "analyze_recurrence",
+    "pair_spy_mes", "pair_spx_mes_basis",
 ]
