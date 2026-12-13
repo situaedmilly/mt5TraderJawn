@@ -7,13 +7,15 @@
 ## Implemented
 
 - CME MES contract constants: $5/point, 0.25-point tick, $1.25/tick.
-- Timezone-aware paired SPY/MES observation contract with source labels and explicit MES contract month.
+- Timezone-aware paired SPY/MES observation contract with independent source timestamps, explicit skew tolerance, source labels, and MES contract month; translation rejects unsynchronized pairs.
 - Local paired-price-ratio translation; no fixed 10:1 assumption; unrounded and tick-aligned results retained.
 - Independent SPY/MES timestamp-skew gate with explicit tolerance and fail-closed result.
 - Cash-index/MES basis measurement requiring source provenance, contract month, matching session IDs, and bounded timestamp skew.
 - Evidence-only structural event model: TOUCH, BREAK, ACCEPTANCE, WALL_WEAKENING, CORRIDOR_OPEN, DISPLACEMENT, plus REJECTION, RECLAIM, RESET vocabulary.
 - Sequence assessment detects incomplete, out-of-order, and contradictory-direction observations; it does not emit a trade signal.
 - First-passage outcome ledger measures target-first, adverse-first, or unresolved outcomes from ordered price samples using explicitly supplied thresholds. Captures MFE, MAE, actual samples examined, and passage evidence ID. OHLC intrabar order is not inferred.
+- Normalized market-data record contract for SPY, SPX, and MES trades/quotes/depth; validates source IDs, timestamps, session IDs, contract month, quote integrity, duplicates, and explicit delivery-lag limits.
+- Provider-neutral data adapter contract and Databento candidate research; no provider connected, no data request submitted, no key supplied, and no license accepted.
 - Provenance metadata and explicit `execution_authority: false`.
 
 ## Doctrine preserved
@@ -32,7 +34,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 
 ## Next engineering gates
 
-1. Connect a licensed historical/intraday source for SPY, cash S&P index, and active MES contract.
+1. Founder-controlled provider credential/license gate: establish Databento access and confirm dataset entitlements; then ingest a small SPY, SPX, and active-MES sample.
 2. Implement source-specific session calendar and explicit contract-roll handling.
 3. Recontact exact original SPYGLITCH event thresholds and recurrence windows before implementing a detector; do not invent them.
 4. Execute deterministic tests locally, then out-of-sample research including commissions, fees, slippage, and realistic fills.
