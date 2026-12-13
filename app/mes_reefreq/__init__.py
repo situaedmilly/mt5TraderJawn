@@ -10,6 +10,7 @@ from .events import EventKind, StructuralObservation, EventAssessment, assess_st
 from .outcomes import PriceSample, FirstPassageResult, evaluate_first_passage
 from .marketdata import Instrument, MarketEventType, MarketDataRecord, validate_market_batch
 from .contracts import ContractWindow, ContractSelection, select_mes_contract
+from .recurrence import RecurrenceObservation, RecurrenceSummary, analyze_recurrence
 
 __all__ = [
     "MES_CONTRACT", "PairObservation", "TranslationResult", "DisplacementTranslation", "translate_spy_level", "translate_spy_displacement",
@@ -19,4 +20,5 @@ __all__ = [
     "PriceSample", "FirstPassageResult", "evaluate_first_passage",
     "Instrument", "MarketEventType", "MarketDataRecord", "validate_market_batch",
     "ContractWindow", "ContractSelection", "select_mes_contract",
+    "RecurrenceObservation", "RecurrenceSummary", "analyze_recurrence",
 ]
