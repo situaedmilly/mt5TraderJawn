@@ -17,7 +17,8 @@
 - Sequence assessment detects incomplete, out-of-order, and contradictory-direction observations; it does not emit a trade signal.
 - First-passage outcome ledger measures target-first, adverse-first, or unresolved outcomes from ordered price samples using explicitly supplied thresholds. Captures full-window MFE, MAE, actual samples examined, and passage evidence ID. OHLC intrabar order is not inferred.
 - Parameterized recurrence analyzer clusters evidence-backed event outcomes by instrument, event signature, session, contract month, direction, thresholds, and units. Analysis window and minimum occurrence count are explicit inputs; it reports interarrival, outcome counts, MFE/MAE and evidence IDs without inferring an edge.
-- Normalized market-data record contract for SPY, SPX, and MES trades/quotes/depth; validates source IDs, timestamps, session IDs, contract month, quote integrity, duplicates, and explicit delivery-lag limits.
+- Normalized market-data record contract for SPY, SPX, and MES trades/quotes/depth/index values; validates source IDs, timestamps, session IDs, contract month, quote integrity, duplicates, and explicit delivery-lag limits.
+- Typed SPY/MES pairing adapter feeds synchronized pairs into level/displacement translation; typed SPX/MES pairing adapter feeds basis measurement. Session, contract, and timestamp mismatches are rejected or fail closed.
 - Provider-neutral data adapter contract and Databento candidate research; no provider connected, no data request submitted, no key supplied, and no license accepted.
 - Provenance metadata and explicit `execution_authority: false`.
 
