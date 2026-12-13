@@ -19,7 +19,7 @@ class BasisObservation:
 @dataclass(frozen=True)
 class BasisResult:
     accepted: bool
-    basis_points: Decimal | None
+    basis_index_points: Decimal | None
     skew_ms: Decimal
     reason: str
     contract_month: str
