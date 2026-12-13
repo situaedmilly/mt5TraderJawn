@@ -22,9 +22,8 @@ class TestRecurrence(unittest.TestCase):
         self.assertEqual(len(result), 3)
         self.assertTrue(all(not x.recurrent for x in result))
     def test_rejects_mes_without_contract_month(self):
-        item = self.item(0, contract=None)
         with self.assertRaises(ValueError):
-            item.__post_init__()
+            self.item(0, contract=None)
     def test_rejects_mixed_units(self):
         with self.assertRaises(ValueError):
             RecurrenceObservation("MES", "x", datetime(2026, 12, 12, tzinfo=timezone.utc), "RTH", "MESH27", "up", "unresolved", D("20"), D("8"), D("1"), D("1"), "USD", "e1")
