@@ -16,15 +16,17 @@ class SynchronizationResult:
     max_skew_ms: Decimal
     reason: str
 
+def _exact_skew_ms(left: datetime, right: datetime) -> Decimal:
+    delta = abs(left - right)
+    return Decimal(delta.days * 86_400_000 + delta.seconds * 1_000) + Decimal(delta.microseconds) / Decimal(1_000)
+
 def evaluate_synchronization(pair: SourceTimestampPair) -> SynchronizationResult:
     for label, value in (("SPY", pair.spy_observed_at), ("MES", pair.mes_observed_at)):
         if value.tzinfo is None or value.utcoffset() is None:
             raise ValueError(f"{label} timestamp must be timezone-aware")
     if pair.max_skew_ms < 0:
         raise ValueError("max_skew_ms cannot be negative")
-    skew = Decimal(str(abs((pair.spy_observed_at - pair.mes_observed_at).total_seconds()) * 1000))
+    skew = _exact_skew_ms(pair.spy_observed_at, pair.mes_observed_at)
     accepted = skew <= pair.max_skew_ms
-    return SynchronizationResult(
-        accepted=accepted, skew_ms=skew, max_skew_ms=pair.max_skew_ms,
-        reason="within_tolerance" if accepted else "source_timestamp_skew_exceeded",
-    )
+    return SynchronizationResult(accepted, skew, pair.max_skew_ms,
+        "within_tolerance" if accepted else "source_timestamp_skew_exceeded")
