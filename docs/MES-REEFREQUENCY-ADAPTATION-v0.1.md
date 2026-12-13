@@ -27,7 +27,7 @@ A SPY price level is mapped to MES using a contemporaneous paired observation:
 - scale = observed MES price / observed SPY price
 - mapped MES level = observed MES price + (SPY level - observed SPY price) × scale
 
-The ratio is a local observed scale factor, not a permanent 10:1 constant. SPY ETF price and MES futures price are distinct instruments; futures basis, dividends, financing, session differences, and timestamp skew can change the relationship. Mapped levels are snapped to the MES 0.25-point outright tick, while the unrounded value is retained for audit.
+The ratio is a local observed scale factor, not a permanent 10:1 constant. Both source timestamps are mandatory and must pass an explicit skew tolerance before a paired translation is accepted. The historical approximately $2 SPY displacement can be supplied as a research input and translated using the local ratio; it is not hardcoded as a MES target or prediction. SPY ETF price and MES futures price are distinct instruments; futures basis, dividends, financing, session differences, and timestamp skew can change the relationship. Mapped levels are snapped to the MES 0.25-point outright tick, while the unrounded value is retained for audit.
 
 ## Adaptation vocabulary
 
