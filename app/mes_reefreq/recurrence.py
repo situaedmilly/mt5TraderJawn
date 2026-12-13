@@ -1,9 +1,8 @@
 """Parameterized recurrence statistics over evidence-backed event outcomes."""
-from collections import defaultdict, deque
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
-from statistics import median
 from typing import Literal
 
 @dataclass(frozen=True)
@@ -67,6 +66,9 @@ class RecurrenceSummary:
     mean_mae: Decimal
     evidence_ids: tuple[str, ...]
 
+def _seconds_decimal(delta) -> Decimal:
+    return Decimal(delta.days * 86_400 + delta.seconds) + Decimal(delta.microseconds) / Decimal(1_000_000)
+
 def _median_decimal(values: list[Decimal]) -> Decimal | None:
     if not values:
         return None
@@ -102,15 +104,17 @@ def analyze_recurrence(
         ordered = sorted(items, key=lambda x: x.observed_at)
         if any(a.observed_at == b.observed_at for a, b in zip(ordered, ordered[1:])):
             raise ValueError(f"duplicate recurrence timestamp for group {key}")
+        if len({x.evidence_id for x in ordered}) != len(ordered):
+            raise ValueError(f"duplicate evidence_id for group {key}")
         left = 0
         best_left, best_right = 0, 0
         for right, current in enumerate(ordered):
-            while (current.observed_at - ordered[left].observed_at).total_seconds() > float(analysis_window_seconds):
+            while _seconds_decimal(current.observed_at - ordered[left].observed_at) > analysis_window_seconds:
                 left += 1
             if right - left > best_right - best_left:
                 best_left, best_right = left, right
         cluster = ordered[best_left:best_right + 1] if ordered else []
-        intervals = [Decimal(str((b.observed_at - a.observed_at).total_seconds())) for a, b in zip(ordered, ordered[1:])]
+        intervals = [_seconds_decimal(b.observed_at - a.observed_at) for a, b in zip(ordered, ordered[1:])]
         outcomes = [x.outcome for x in ordered]
         mean_mfe = sum((x.max_favorable_excursion for x in ordered), Decimal("0")) / Decimal(len(ordered))
         mean_mae = sum((x.max_adverse_excursion for x in ordered), Decimal("0")) / Decimal(len(ordered))
