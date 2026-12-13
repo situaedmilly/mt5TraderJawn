@@ -66,12 +66,10 @@ def evaluate_first_passage(
         signed_move = (sample.price - baseline) * sign
         mfe = max(mfe, signed_move)
         mae = max(mae, -signed_move)
-        if signed_move >= target_distance:
+        if outcome == "unresolved" and signed_move >= target_distance:
             outcome, passage_at, passage_id = "target_first", sample.observed_at, sample.evidence_id
-            break
-        if signed_move <= -adverse_distance:
+        elif outcome == "unresolved" and signed_move <= -adverse_distance:
             outcome, passage_at, passage_id = "adverse_first", sample.observed_at, sample.evidence_id
-            break
     return FirstPassageResult(
         outcome, direction, baseline, target_distance, adverse_distance,
         target_level, adverse_level, mfe, mae, examined, passage_at, passage_id,
