@@ -2,7 +2,7 @@
 
 **Candidate:** v0.1 research implementation
 **Branch:** `mes-reefreq/research-v0.1`
-**Scope:** MES contract constants, SPY/MES translation, timestamp synchronization, cash-index basis, structural event assessment, first-passage outcome ledger, tick alignment, and deterministic tests.
+**Scope:** MES contract constants, SPY/MES translation, timestamp synchronization, cash-index basis, structural event assessment, first-passage outcome ledger, tick alignment, provider preflight, and raw event journaling.
 
 ## Implemented
 
@@ -19,7 +19,8 @@
 - Parameterized recurrence analyzer clusters evidence-backed event outcomes by instrument, event signature, session, contract month, direction, thresholds, and units. Analysis window and minimum occurrence count are explicit inputs; it reports interarrival, outcome counts, MFE/MAE and evidence IDs without inferring an edge.
 - Normalized market-data record contract for SPY, SPX, and MES trades/quotes/depth/index values; validates source IDs, timestamps, session IDs, contract month, quote integrity, duplicates, and explicit delivery-lag limits.
 - Typed SPY/MES pairing adapter feeds synchronized pairs into level/displacement translation; typed SPX/MES pairing adapter feeds basis measurement. Session, contract, and timestamp mismatches are rejected or fail closed.
-- Provider-neutral data adapter contract and Databento candidate research; no provider connected, no data request submitted, no key supplied, and no license accepted.
+- Databento provider preflight scaffold: injected gateway, dataset metadata, explicit symbol resolution, exact-scope entitlement evidence, and fail-closed readiness. No SDK import or provider connection.
+- Local append-only JSONL raw-event journal with SHA-256 hash chain, duplicate-ID rejection, fsync, and integrity verification. Not an independently witnessed custody service.
 - Provenance metadata and explicit `execution_authority: false`.
 
 ## Doctrine preserved
@@ -34,8 +35,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 - Basis measurement exists, but no roll/basis history, carry model, or roll-adjustment policy has been validated.
 - Recurrence calculation is implemented, but no real observations have been ingested; therefore no empirical recurrence rates, validated MES signals, backtest, or expectancy results exist.
 - No order proposal, execution, or prop-firm adapter.
-- Local verification on OURSELFMAC in an isolated detached worktree: 44/44 MES REEFREQUENCY unit tests passed; `compileall` passed; `git diff --check origin/main...HEAD` passed.
-- Full repository unittest discovery: 44 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
+- Latest isolated local verification: 54/54 MES REEFREQUENCY tests passed; compileall and git diff --check passed. Full repository unittest discovery: 54 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
 
 ## Next engineering gates
 

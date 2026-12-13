@@ -1,6 +1,6 @@
 # MES REEFREQUENCY — Market Data Adapter Contract
 
-**Status:** adapter contract only; no provider connected and no market data ingested.
+**Status:** provider preflight scaffold and local raw journal implemented; no provider connected and no market data ingested.
 
 ## Required instruments
 
@@ -23,16 +23,28 @@ Reject duplicate source event IDs, crossed quotes, invalid price/size fields, mi
 
 ## Candidate provider: Databento
 
-Databento is the leading candidate for this implementation because its published coverage includes CME futures and equities, historical and live APIs, trades, top-of-book, depth, full order-book schemas, and time-series sampling. CME lists Databento as a market-data vendor supporting CME futures, options, Market by Order and Market by Price. Dataset IDs and symbol mappings must be resolved from provider metadata before any download; do not assume that a single dataset identifier covers SPY, SPX and MES.
+Databento remains the leading candidate. The code now defines a provider gateway seam and Databento preflight adapter without importing the vendor SDK. Before a request can be considered ready, the injected gateway must return:
+
+1. Dataset metadata containing the explicitly requested dataset.
+2. A resolved, unambiguous provider symbol for every requested instrument.
+3. Verified entitlement evidence matching the exact dataset, schema, and requested symbols.
+
+Unknown/denied entitlement, missing metadata, unresolved symbols, or scope mismatch fail closed. The adapter does not select dataset IDs, symbology, schemas, dates, or contracts on the user's behalf. It does not create an account, read credentials, contact a provider, or submit a data request.
 
 References:
 - https://databento.com/docs/api-historical
 - https://databento.com/futures
 - https://www.cmegroup.com/solutions/market-tech-and-data-services/technology-vendor-services/databento
 
+## Raw event journal
+
+`RawEventJournal` stores the original JSON payload (not a normalized/reconstructed event) in append-only JSONL records. Each record carries sequence, source/event identity, receive timestamp, previous-record hash, and SHA-256 record hash. Appends flush and fsync the file; file mode is restricted to owner read/write on creation. Duplicate source/event IDs and detected chain tampering fail closed.
+
+This is a local integrity mechanism, not an independently witnessed or tamper-proof custody service. It does not provide multi-process locking, signed receipts, remote replication, or institutional admission. Protect the journal directory and back it up independently.
+
 ## Cost and authority boundary
 
-No account has been created, no API key has been supplied, no paid data request has been submitted, and no vendor agreement has been accepted. Databento advertises introductory data credits for new users, but those credits do not establish the user's entitlement to every dataset or exchange license. Credential creation, any data-license acceptance, and any spend beyond available credits remain founder-controlled actions.
+No account has been created, no API key has been supplied, no paid data request has been submitted, and no vendor agreement has been accepted. Databento introductory credits do not establish entitlement to every dataset or exchange license. Credential creation, any data-license acceptance, and spend beyond available credits remain founder-controlled actions.
 
 ## Ingestion stages
 

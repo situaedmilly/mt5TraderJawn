@@ -12,6 +12,8 @@ from .marketdata import Instrument, MarketEventType, MarketDataRecord, validate_
 from .contracts import ContractWindow, ContractSelection, select_mes_contract
 from .recurrence import RecurrenceObservation, RecurrenceSummary, analyze_recurrence
 from .pairing import pair_spy_mes, pair_spx_mes_basis
+from .provider import (DatasetDescriptor, SymbolResolution, EntitlementState, Entitlement, ProviderRequest, ProviderPreflight, DatabentoAdapter)
+from .raw_journal import JournalReceipt, RawEventJournal
 
 __all__ = [
     "MES_CONTRACT", "PairObservation", "TranslationResult", "DisplacementTranslation", "translate_spy_level", "translate_spy_displacement",
@@ -23,4 +25,6 @@ __all__ = [
     "ContractWindow", "ContractSelection", "select_mes_contract",
     "RecurrenceObservation", "RecurrenceSummary", "analyze_recurrence",
     "pair_spy_mes", "pair_spx_mes_basis",
+    "DatasetDescriptor", "SymbolResolution", "EntitlementState", "Entitlement", "ProviderRequest", "ProviderPreflight", "DatabentoAdapter",
+    "JournalReceipt", "RawEventJournal",
 ]
