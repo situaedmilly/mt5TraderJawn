@@ -15,7 +15,8 @@
 - Explicit MES contract-window selector; rejects schedule gaps, overlaps, naive timestamps, and contracts at/past last trade. Schedule dates must be supplied from authoritative reference data.
 - Evidence-only structural event model: TOUCH, BREAK, ACCEPTANCE, WALL_WEAKENING, CORRIDOR_OPEN, DISPLACEMENT, plus REJECTION, RECLAIM, RESET vocabulary.
 - Sequence assessment detects incomplete, out-of-order, and contradictory-direction observations; it does not emit a trade signal.
-- First-passage outcome ledger measures target-first, adverse-first, or unresolved outcomes from ordered price samples using explicitly supplied thresholds. Captures MFE, MAE, actual samples examined, and passage evidence ID. OHLC intrabar order is not inferred.
+- First-passage outcome ledger measures target-first, adverse-first, or unresolved outcomes from ordered price samples using explicitly supplied thresholds. Captures full-window MFE, MAE, actual samples examined, and passage evidence ID. OHLC intrabar order is not inferred.
+- Parameterized recurrence analyzer clusters evidence-backed event outcomes by instrument, event signature, session, contract month, direction, thresholds, and units. Analysis window and minimum occurrence count are explicit inputs; it reports interarrival, outcome counts, MFE/MAE and evidence IDs without inferring an edge.
 - Normalized market-data record contract for SPY, SPX, and MES trades/quotes/depth; validates source IDs, timestamps, session IDs, contract month, quote integrity, duplicates, and explicit delivery-lag limits.
 - Provider-neutral data adapter contract and Databento candidate research; no provider connected, no data request submitted, no key supplied, and no license accepted.
 - Provenance metadata and explicit `execution_authority: false`.
@@ -30,7 +31,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 - No SPY options chain or depth feed connected.
 - Contract-window selection is implemented, but no exchange calendar source is connected; schedule dates, session IDs, and active-contract metadata must be ingested from authoritative reference data.
 - Basis measurement exists, but no roll/basis history, carry model, or roll-adjustment policy has been validated.
-- No recurrence statistics, validated MES signal rules, backtest, or expectancy results.
+- Recurrence calculation is implemented, but no real observations have been ingested; therefore no empirical recurrence rates, validated MES signals, backtest, or expectancy results exist.
 - No order proposal, execution, or prop-firm adapter.
 - Local verification on OURSELFMAC in an isolated detached worktree: 35/35 MES REEFREQUENCY unit tests passed; `compileall` passed; `git diff --check origin/main...HEAD` passed.
 - Full repository unittest discovery: 35 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
