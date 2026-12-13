@@ -13,6 +13,7 @@ class MarketEventType(str, Enum):
     TRADE = "trade"
     QUOTE = "quote"
     DEPTH = "depth"
+    INDEX = "index"
 
 @dataclass(frozen=True)
 class MarketDataRecord:
@@ -49,6 +50,9 @@ class MarketDataRecord:
         elif self.event_type == MarketEventType.QUOTE:
             if self.bid is None or self.ask is None or self.bid <= 0 or self.ask <= 0 or self.bid > self.ask:
                 raise ValueError("quote requires positive, non-crossed bid and ask")
+        elif self.event_type == MarketEventType.INDEX:
+            if self.instrument != Instrument.SPX or self.price is None or self.price <= 0:
+                raise ValueError("index event requires SPX instrument and positive index price")
         elif self.event_type == MarketEventType.DEPTH:
             if self.price is None or self.price <= 0 or self.size is None or self.size < 0:
                 raise ValueError("depth requires positive price and non-negative size")
