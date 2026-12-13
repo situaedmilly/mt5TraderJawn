@@ -37,6 +37,15 @@ class PairObservation:
         return max(self.spy_observed_at, self.mes_observed_at)
 
 @dataclass(frozen=True)
+class DisplacementTranslation:
+    spy_displacement_usd: Decimal
+    mes_displacement_unrounded: Decimal
+    mes_displacement_tick_aligned: Decimal
+    local_scale: Decimal
+    tick_size_points: Decimal
+    provenance: dict[str, Any]
+
+@dataclass(frozen=True)
 class TranslationResult:
     observed_at: datetime
     spy_level: Decimal
@@ -93,3 +102,29 @@ def mes_tick_value_usd(ticks: int, contracts: int = 1) -> Decimal:
     if contracts < 1:
         raise ValueError("contracts must be at least one")
     return abs(D(ticks)) * MES_CONTRACT["tick_value_usd"] * contracts
+
+
+def translate_spy_displacement(spy_displacement_usd: Decimal, pair: PairObservation) -> DisplacementTranslation:
+    """Translate an explicit SPY displacement hypothesis into MES points.
+
+    The caller supplies the SPY displacement; no fixed $2 or 10:1 target is
+    embedded. This is a local measurement transform, not a predicted move.
+    """
+    if spy_displacement_usd <= 0:
+        raise ValueError("spy_displacement_usd must be positive")
+    scale = pair.mes_price / pair.spy_price
+    raw = spy_displacement_usd * scale
+    tick = MES_CONTRACT["tick_size_points"]
+    aligned = _snap_to_tick(raw, tick)
+    return DisplacementTranslation(
+        spy_displacement_usd, raw, aligned, scale, tick,
+        {
+            "method": "synchronized_paired_local_ratio_v0.1",
+            "source_spy": pair.source_spy, "source_mes": pair.source_mes,
+            "spy_timestamp": pair.spy_observed_at.isoformat(),
+            "mes_timestamp": pair.mes_observed_at.isoformat(),
+            "contract_month": pair.contract_month,
+            "is_prediction": False,
+            "execution_authority": False,
+        },
+    )
