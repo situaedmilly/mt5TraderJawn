@@ -4,5 +4,15 @@ Research-only: no market-data connection, signal authority, or order execution.
 """
 from .contract import MES_CONTRACT
 from .translation import PairObservation, TranslationResult, translate_spy_level
+from .synchronization import SourceTimestampPair, SynchronizationResult, evaluate_synchronization
+from .basis import BasisObservation, BasisResult, measure_mes_basis
+from .events import EventKind, StructuralObservation, EventAssessment, assess_structural_sequence
+from .outcomes import PriceSample, FirstPassageResult, evaluate_first_passage
 
-__all__ = ["MES_CONTRACT", "PairObservation", "TranslationResult", "translate_spy_level"]
+__all__ = [
+    "MES_CONTRACT", "PairObservation", "TranslationResult", "translate_spy_level",
+    "SourceTimestampPair", "SynchronizationResult", "evaluate_synchronization",
+    "BasisObservation", "BasisResult", "measure_mes_basis",
+    "EventKind", "StructuralObservation", "EventAssessment", "assess_structural_sequence",
+    "PriceSample", "FirstPassageResult", "evaluate_first_passage",
+]
