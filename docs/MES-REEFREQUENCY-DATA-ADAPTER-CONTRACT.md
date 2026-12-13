@@ -19,7 +19,7 @@ Every normalized record must carry:
 - explicit MES contract month for every MES record
 - price/size for trades; bid/ask for quotes; side, level, price and size for depth
 
-Reject duplicate source event IDs, crossed quotes, invalid price/size fields, missing MES contract month, naive timestamps, receive-before-event timestamps, and delivery lag above an explicit configured threshold. Never silently repair timestamps or synthesize missing records.
+Reject duplicate source event IDs, crossed quotes, invalid price/size fields, missing MES contract month, naive timestamps, receive-before-event timestamps, and delivery lag above an explicit configured threshold. The SPY/MES translation path additionally requires independent event timestamps and rejects pairs outside the explicit skew tolerance. Never silently repair timestamps or synthesize missing records.
 
 ## Candidate provider: Databento
 
