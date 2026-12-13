@@ -34,6 +34,12 @@ class StructuralObservation:
     def __post_init__(self) -> None:
         if self.observed_at.tzinfo is None or self.observed_at.utcoffset() is None:
             raise ValueError("observed_at must be timezone-aware")
+        if self.price <= 0:
+            raise ValueError("observed price must be positive")
+        if self.reference_level is not None and self.reference_level <= 0:
+            raise ValueError("reference_level must be positive")
+        if not isinstance(self.kind, EventKind):
+            raise ValueError("kind must be an EventKind")
         if not self.source.strip() or not self.evidence_id.strip():
             raise ValueError("source and evidence_id are required")
         if self.direction not in (None, "up", "down"):
