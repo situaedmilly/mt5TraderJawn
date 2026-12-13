@@ -17,7 +17,7 @@ class TestMESContract(unittest.TestCase):
         self.assertEqual(mes_move_value_usd(D("2"), 3), D("30"))
 
     def pair(self):
-        return PairObservation(datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), D("600"), D("6050"), "fixture", "fixture", "MESH27")
+        return PairObservation(datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), D("100"), D("600"), D("6050"), "fixture", "fixture", "MESH27")
 
     def test_translation_uses_local_ratio_and_tick_alignment(self):
         result = translate_spy_level(D("602"), self.pair())
@@ -28,11 +28,16 @@ class TestMESContract(unittest.TestCase):
 
     def test_rejects_naive_timestamp(self):
         with self.assertRaises(ValueError):
-            PairObservation(datetime(2026, 12, 12, 15, 0), D("600"), D("6050"), "fixture", "fixture", "MESH27")
+            PairObservation(datetime(2026, 12, 12, 15, 0), datetime(2026, 12, 12, 15, 0), D("100"), D("600"), D("6050"), "fixture", "fixture", "MESH27")
 
     def test_rejects_missing_source(self):
         with self.assertRaises(ValueError):
-            PairObservation(datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), D("600"), D("6050"), "", "fixture", "MESH27")
+            PairObservation(datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc), D("100"), D("600"), D("6050"), "", "fixture", "MESH27")
+
+    def test_rejects_pair_outside_timestamp_tolerance(self):
+        t = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+        with self.assertRaises(ValueError):
+            PairObservation(t, t + __import__("datetime").timedelta(milliseconds=101), D("100"), D("600"), D("6050"), "fixture", "fixture", "MESH27")
 
     def test_rejects_non_positive_level(self):
         with self.assertRaises(ValueError):
