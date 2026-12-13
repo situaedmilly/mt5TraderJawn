@@ -60,7 +60,9 @@ def evaluate_first_passage(
     outcome = "unresolved"
     passage_at = None
     passage_id = None
+    examined = 0
     for sample in ordered:
+        examined += 1
         signed_move = (sample.price - baseline) * sign
         mfe = max(mfe, signed_move)
         mae = max(mae, -signed_move)
