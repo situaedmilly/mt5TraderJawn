@@ -74,5 +74,5 @@ def evaluate_first_passage(
             break
     return FirstPassageResult(
         outcome, direction, baseline, target_distance, adverse_distance,
-        target_level, adverse_level, mfe, mae, len(ordered), passage_at, passage_id,
+        target_level, adverse_level, mfe, mae, examined, passage_at, passage_id,
     )
