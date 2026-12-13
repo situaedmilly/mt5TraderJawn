@@ -11,6 +11,7 @@ class TestFirstPassage(unittest.TestCase):
         result = evaluate_first_passage(self.samples([100, 100.5, 101, 102]), baseline=D("100"), direction="up", target_distance=D("2"), adverse_distance=D("1"))
         self.assertEqual(result.outcome, "target_first")
         self.assertEqual(result.first_passage_evidence_id, "s3")
+        self.assertEqual(result.samples_examined, 4)
     def test_adverse_first_down_direction(self):
         result = evaluate_first_passage(self.samples([100, 99.5, 101]), baseline=D("100"), direction="down", target_distance=D("2"), adverse_distance=D("1"))
         self.assertEqual(result.outcome, "adverse_first")
@@ -20,6 +21,7 @@ class TestFirstPassage(unittest.TestCase):
         self.assertEqual(result.outcome, "unresolved")
         self.assertEqual(result.max_favorable_excursion, D("1"))
         self.assertEqual(result.max_adverse_excursion, D("0.5"))
+        self.assertEqual(result.samples_examined, 3)
     def test_rejects_non_chronological_samples(self):
         items = self.samples([100, 101])
         items.reverse()
