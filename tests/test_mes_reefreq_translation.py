@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal as D
 from app.mes_reefreq import MES_CONTRACT, PairObservation, translate_spy_level
 from app.mes_reefreq.translation import mes_move_value_usd, mes_tick_value_usd
@@ -37,7 +37,7 @@ class TestMESContract(unittest.TestCase):
     def test_rejects_pair_outside_timestamp_tolerance(self):
         t = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
         with self.assertRaises(ValueError):
-            PairObservation(t, t + __import__("datetime").timedelta(milliseconds=101), D("100"), D("600"), D("6050"), "fixture", "fixture", "MESH27")
+            PairObservation(t, t + timedelta(milliseconds=101), D("100"), D("600"), D("6050"), "fixture", "fixture", "MESH27")
 
     def test_rejects_non_positive_level(self):
         with self.assertRaises(ValueError):
