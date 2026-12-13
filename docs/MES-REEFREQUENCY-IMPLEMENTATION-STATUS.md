@@ -33,7 +33,7 @@ SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its g
 - Basis measurement exists, but no roll/basis history, carry model, or roll-adjustment policy has been validated.
 - Recurrence calculation is implemented, but no real observations have been ingested; therefore no empirical recurrence rates, validated MES signals, backtest, or expectancy results exist.
 - No order proposal, execution, or prop-firm adapter.
-- Local verification on OURSELFMAC in an isolated detached worktree: 35/35 MES REEFREQUENCY unit tests passed; `compileall` passed; `git diff --check origin/main...HEAD` passed.
+- Local verification on OURSELFMAC in an isolated detached worktree: 40/40 MES REEFREQUENCY unit tests passed; `compileall` passed; `git diff --check origin/main...HEAD` passed.
 - Full repository unittest discovery: 35 tests passed; 2 unrelated existing test modules could not import because SQLAlchemy is not installed in the active Python 3.15.2 interpreter. No dependency installation was attempted.
 
 ## Next engineering gates
