@@ -10,6 +10,13 @@
 - No live feed, broker connection, order routing, prop-firm integration, or execution authority is implemented here.
 - Missing observations remain missing. No synthetic prices, inferred liquidity, or fabricated options data.
 
+## Doctrine layers preserved
+
+- The SPYGLITCH observation layer remains direction-neutral: observe structure and liquidity mutation without assuming that a wall is support or resistance.
+- The separately recorded weekly REEFREQUENCY operating overlay is bearish until disproven, prefers rejection after a relief rally over chasing an extended red candle, and requires reclaim + hold + higher low before classifying a bullish reversal. No trade is the result when directional confirmation is absent.
+- The directional overlay must remain a separately versioned research dimension. It must not be silently merged into the neutral event vocabulary or treated as a permanent market bias.
+- A November 5, 2026 SPY execution map is a dated, single-session historical example, not a reusable threshold set, recurring event definition, or MES calibration. Its prices must not be promoted into protocol defaults.
+
 ## Instrument contract
 
 CME Micro E-mini S&P 500 futures (MES):

@@ -27,7 +27,7 @@
 
 ## Doctrine preserved
 
-SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its general loop remains OBSERVE → LOCATE → WAIT FOR MUTATION → WITNESS DISPLACEMENT → CAPTURE EVIDENCE → RESET. A wall is a concentration, not automatic support/resistance. TOUCH, BREAK, and ACCEPTANCE remain distinct states. The new MES module maps these into MES-observable evidence without importing SPY options assumptions or directional bias. Historical ~$2 SPY displacement remains a research hypothesis, not a hardcoded MES target; target and adverse distances must be explicitly declared by each research protocol.
+SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its general loop remains OBSERVE → LOCATE → WAIT FOR MUTATION → WITNESS DISPLACEMENT → CAPTURE EVIDENCE → RESET. A wall is a concentration, not automatic support/resistance. TOUCH, BREAK, and ACCEPTANCE remain distinct states. The base observation layer is direction-neutral. The separately recorded weekly REEFREQUENCY overlay is bearish until disproven, prefers relief-rally rejection, and requires reclaim + hold + higher low before classifying a bullish reversal; absent confirmation, no trade. Keep that overlay separately versioned rather than silently embedding it in event detection. The November 5, 2026 SPY execution map is a dated single-session example, not a reusable threshold set or MES calibration. Historical ~$2 SPY displacement remains a research hypothesis, not a hardcoded MES target; target and adverse distances must be explicitly declared by each research protocol.
 
 ## Not implemented / not proven
 
