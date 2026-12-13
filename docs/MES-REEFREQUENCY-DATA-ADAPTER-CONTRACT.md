@@ -41,7 +41,7 @@ No account has been created, no API key has been supplied, no paid data request 
 3. Normalize source event timestamps, receive timestamps, sessions, and contract identity.
 4. Run schema, duplicate, timestamp-lag, quote-integrity and contract-month gates.
 5. Persist immutable raw records before any feature calculation.
-6. Derive synchronized pairs, basis, event sequence and first-passage outcomes from the immutable raw layer.
+6. Derive synchronized SPY/MES pairs, SPX/MES basis pairs, event sequences, first-passage outcomes and recurrence summaries from the immutable raw layer.
 
 ## Non-goals
 
