@@ -29,7 +29,7 @@ class TestMESContract(unittest.TestCase):
 
     def test_two_dollar_spy_hypothesis_maps_with_observed_local_scale(self):
         result = translate_spy_displacement(D("2"), self.pair())
-        self.assertEqual(result.mes_displacement_unrounded, D("2") * D("6050") / D("600"))
+        self.assertEqual(result.mes_displacement_unrounded, D("2") * (D("6050") / D("600")))
         self.assertEqual(result.mes_displacement_tick_aligned % D("0.25"), D("0"))
         self.assertFalse(result.provenance["is_prediction"])
 
