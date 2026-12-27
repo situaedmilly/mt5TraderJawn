@@ -208,3 +208,33 @@ Health
     Internal use only.
     ---
     ##
+
+
+## OURSELF IdentityMoat (branch implementation)
+
+Protected write operations and proposal review require an externally issued RS256 bearer token. The API stores only the issuer's public verification key; the signing private key must remain with the external identity authority. There is deliberately no local token-minting endpoint and no development bypass.
+
+Required environment:
+- `AUTH_JWT_PUBLIC_KEY`: PEM-encoded RSA public key. For a single-line environment value, encode line breaks as literal `\\n`.
+- `AUTH_JWT_ISSUER`: exact token issuer.
+- `AUTH_JWT_AUDIENCE`: exact API audience.
+- `CORS_ALLOWED_ORIGINS`: comma-separated exact browser origins. Empty means browser cross-origin access is disabled.
+
+Required token claims: `sub`, `role`, `capabilities` (string array), `iss`, `aud`, `iat`, and `exp`. Capabilities are explicit and are never inferred from role names.
+
+Current capability gates:
+- `signal:write` for POST /signals
+- `journal:write` for POST /journal
+- `heartbeat:write` for POST /heartbeats
+- `proposal:write` for POST /proposals
+- `proposal:read` for GET /proposals
+- `proposal:review` for POST /proposals/{proposal_id}/review
+
+Proposal review rows retain the verified subject, role, and issuer. Existing review rows remain nullable for migration compatibility. Health and read-only signal/heartbeat views remain public. No identity issuer is connected by this change: protected routes return an unavailable response until a valid verification key and issuer contract are configured. This is an integration adapter, not a complete user directory, login flow, token issuer, key-rotation service, or revocation system.
+
+- `goldmicro:write` for POST /goldmicro/autopsies
+- `goldmicro:read` for GET /goldmicro/autopsies
+
+GOLDMICRO intake is immutable and idempotent on the pair `(source, source_trade_id)`. An exact payload replay returns the existing record; a changed payload under the same source identity returns HTTP 409 and leaves the original untouched. The list endpoint supports bounded `limit` and `offset`. Neither route creates execution authority.
+
+Each newly ingested GOLDMICRO record also captures the authenticated principal subject and issuer that first committed it. This provenance is separate from the imported trade source identity. Legacy rows remain nullable for compatibility; new intake writes both fields.
