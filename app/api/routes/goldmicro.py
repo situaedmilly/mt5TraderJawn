@@ -27,6 +27,8 @@ class GoldmicroAutopsyResponse(BaseModel):
     payload_sha256: str
     source_payload: dict[str, Any]
     trading_case: dict[str, Any]
+    ingested_by_subject: str | None
+    ingested_by_issuer: str | None
     created_at: datetime
 
     model_config = {"from_attributes": True}
@@ -46,6 +48,8 @@ def ingest_goldmicro_autopsy(
     """
     try:
         record = build_goldmicro_record(payload)
+        record["ingested_by_subject"] = principal.subject
+        record["ingested_by_issuer"] = principal.issuer
     except (TypeError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
