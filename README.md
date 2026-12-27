@@ -231,3 +231,8 @@ Current capability gates:
 - `proposal:review` for POST /proposals/{proposal_id}/review
 
 Proposal review rows retain the verified subject, role, and issuer. Existing review rows remain nullable for migration compatibility. Health and read-only signal/heartbeat views remain public. No identity issuer is connected by this change: protected routes return an unavailable response until a valid verification key and issuer contract are configured. This is an integration adapter, not a complete user directory, login flow, token issuer, key-rotation service, or revocation system.
+
+- `goldmicro:write` for POST /goldmicro/autopsies
+- `goldmicro:read` for GET /goldmicro/autopsies
+
+GOLDMICRO intake is immutable and idempotent on the pair `(source, source_trade_id)`. An exact payload replay returns the existing record; a changed payload under the same source identity returns HTTP 409 and leaves the original untouched. The list endpoint supports bounded `limit` and `offset`. Neither route creates execution authority.
