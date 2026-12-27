@@ -1,8 +1,10 @@
 """Authenticated, immutable GOLDMICRO evidence intake and retrieval."""
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
@@ -10,8 +12,6 @@ from app.api.deps import DatabaseSession
 from app.core.identity import OperatorPrincipal, require_capability
 from app.db.models.goldmicro_autopsy import GoldmicroAutopsy
 from app.services.goldmicro_record import build_goldmicro_record
-from pydantic import BaseModel
-from datetime import datetime
 
 
 router = APIRouter()
@@ -52,9 +52,7 @@ def ingest_goldmicro_autopsy(
     statement = (
         pg_insert(GoldmicroAutopsy)
         .values(**record)
-        .on_conflict_do_nothing(
-            index_elements=["source", "source_trade_id"],
-        )
+        .on_conflict_do_nothing(index_elements=["source", "source_trade_id"])
         .returning(GoldmicroAutopsy.id)
     )
     inserted_id = db.execute(statement).scalar_one_or_none()
