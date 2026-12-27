@@ -1,7 +1,7 @@
 """Verified operator identity and capability enforcement.
 
-Tokens are issued by an external identity authority. This service verifies them;
-it does not mint identities or grant capabilities.
+Tokens are issued by an external identity authority. This API verifies RS256
+signatures with a public key only; it never holds the issuer's signing key.
 """
 from dataclasses import dataclass
 from typing import Callable
@@ -27,7 +27,8 @@ def get_current_principal(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> OperatorPrincipal:
     settings = get_settings()
-    if not settings.auth_jwt_secret or len(settings.auth_jwt_secret) < 32:
+    public_key = settings.auth_jwt_public_key
+    if not public_key or "BEGIN PUBLIC KEY" not in public_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Identity verification is not configured",
@@ -41,8 +42,8 @@ def get_current_principal(
     try:
         claims = jwt.decode(
             credentials.credentials,
-            settings.auth_jwt_secret,
-            algorithms=["HS256"],
+            public_key.replace("\\n", "\n"),
+            algorithms=["RS256"],
             issuer=settings.auth_jwt_issuer,
             audience=settings.auth_jwt_audience,
             options={"require": ["exp", "iat", "sub", "iss", "aud"]},
