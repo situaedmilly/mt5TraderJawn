@@ -30,8 +30,8 @@ class GoldmicroAutopsy(Base):
     trading_case: Mapped[dict] = mapped_column(JSONB, nullable=False)
 
     # Identity of the authenticated principal that first committed this evidence.
-    ingested_by_subject: Mapped[str] = mapped_column(String(200), nullable=False)
-    ingested_by_issuer: Mapped[str] = mapped_column(String(255), nullable=False)
+    ingested_by_subject: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    ingested_by_issuer: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
