@@ -2,14 +2,28 @@ from datetime import datetime, timedelta, timezone
 
 import jwt
 import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 
 from app.core import identity
 
 
+_PRIVATE_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+_PRIVATE_PEM = _PRIVATE_KEY.private_bytes(
+    encoding=serialization.Encoding.PEM,
+    format=serialization.PrivateFormat.PKCS8,
+    encryption_algorithm=serialization.NoEncryption(),
+).decode()
+_PUBLIC_PEM = _PRIVATE_KEY.public_key().public_bytes(
+    encoding=serialization.Encoding.PEM,
+    format=serialization.PublicFormat.SubjectPublicKeyInfo,
+).decode()
+
+
 class Settings:
-    auth_jwt_secret = "test-secret-that-is-at-least-thirty-two-bytes"
+    auth_jwt_public_key = _PUBLIC_PEM
     auth_jwt_issuer = "https://identity.example.test"
     auth_jwt_audience = "ourself-trading-api"
 
@@ -26,14 +40,16 @@ def token(**overrides):
         "exp": now + timedelta(minutes=5),
     }
     claims.update(overrides)
-    return jwt.encode(claims, Settings.auth_jwt_secret, algorithm="HS256")
+    return jwt.encode(claims, _PRIVATE_PEM, algorithm="RS256")
+
+
+def credentials(value):
+    return HTTPAuthorizationCredentials(scheme="Bearer", credentials=value)
 
 
 def test_valid_token_resolves_verified_principal(monkeypatch):
     monkeypatch.setattr(identity, "get_settings", lambda: Settings())
-    principal = identity.get_current_principal(
-        HTTPAuthorizationCredentials(scheme="Bearer", credentials=token())
-    )
+    principal = identity.get_current_principal(credentials(token()))
     assert principal.subject == "operator-001"
     assert principal.role == "founder"
     assert "goldmicro:write" in principal.capabilities
@@ -50,15 +66,20 @@ def test_expired_token_is_rejected(monkeypatch):
     monkeypatch.setattr(identity, "get_settings", lambda: Settings())
     expired = token(exp=datetime.now(timezone.utc) - timedelta(seconds=1))
     with pytest.raises(HTTPException) as error:
-        identity.get_current_principal(
-            HTTPAuthorizationCredentials(scheme="Bearer", credentials=expired)
-        )
+        identity.get_current_principal(credentials(expired))
+    assert error.value.status_code == 401
+
+
+def test_wrong_audience_is_rejected(monkeypatch):
+    monkeypatch.setattr(identity, "get_settings", lambda: Settings())
+    with pytest.raises(HTTPException) as error:
+        identity.get_current_principal(credentials(token(aud="other-service")))
     assert error.value.status_code == 401
 
 
 def test_unconfigured_identity_verifier_returns_service_unavailable(monkeypatch):
     class Unconfigured:
-        auth_jwt_secret = None
+        auth_jwt_public_key = None
 
     monkeypatch.setattr(identity, "get_settings", lambda: Unconfigured())
     with pytest.raises(HTTPException) as error:
