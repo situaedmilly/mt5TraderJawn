@@ -10,7 +10,7 @@
 
 ## Existing substrate
 
-The existing Trading Stack is a FastAPI / SQLAlchemy / Alembic / PostgreSQL backend. It already separates signals, proposals, human reviews, manual journals, and MT5 bridge placeholders. The README explicitly states that the frontend is not included and MT5 connectivity is stubbed.
+The Trading Stack is a FastAPI / SQLAlchemy / Alembic / PostgreSQL backend. It separates signals, proposals, human reviews, manual journals, and MT5 bridge placeholders. The base-branch README had no frontend; this branch adds an initial read-only Founder Workspace shell. It is not yet a complete trading terminal.
 
 GOLDSELFSCAN is a separate doctrine/evidence repository. GOLDMICRO reconstructs a known human execution process; it does not discover a gold edge or issue forward trade signals.
 
@@ -26,13 +26,16 @@ GOLDSELFSCAN is a separate doctrine/evidence repository. GOLDMICRO reconstructs 
 app/services/goldmicro_adapter.py maps a GOLDMICRO_TRADE_AUTOPSY.v0.1 payload into a TradingCase envelope. It preserves the full source payload and separates execution truth from reference truth.
 
 The adapter always emits:
-
 - case_type=RECONSTRUCTION
 - decision.route=INSUFFICIENT_EVIDENCE
 - decision.action=ABSTAIN
 - authority.execution_authority=NONE
 
 Counterfactual fields remain explicitly hypothetical. The adapter does not create a proposal, order, or execution.
+
+## Founder Workspace behavior
+
+The frontend reads the existing health, signals, proposals, and heartbeat endpoints. It is intentionally read-only, uses textContent for API-provided values, and does not store credentials. It currently displays symbol IDs because the existing signals endpoint does not join instrument metadata.
 
 ## Known defects found during recontact
 
@@ -41,8 +44,7 @@ Counterfactual fields remain explicitly hypothetical. The adapter does not creat
 3. app/api/routes/proposals.py allows proposal approval status mutation but does not establish an authenticated approver identity in the reviewed route.
 4. app/main.py configures wildcard CORS with credentials. This must be narrowed before production exposure.
 5. The README describes PostgreSQL 16 while the wider OURSELF runtime doctrine prefers repository-owned PostgreSQL 17. Reconcile deployment target before production migration.
-6. The README states the frontend is not included. Founder Workspace remains a separate frontend implementation workstream.
-7. app/services/mt5_client.py is an interface stub. No live MT5 bridge is established by this repository snapshot.
+6. app/services/mt5_client.py is an interface stub. No live MT5 bridge is established by this repository snapshot.
 
 ## Integration rules
 
@@ -55,4 +57,4 @@ Counterfactual fields remain explicitly hypothetical. The adapter does not creat
 
 ## Verification
 
-The adapter has focused unit tests in tests/test_goldmicro_adapter.py. These tests must run in the repository CI or a local checkout before merge. A GitHub branch write is not equivalent to a passing test run.
+Focused tests cover the GOLDMICRO adapter and instrument-aware risk sizing. Local isolated validation passed 11 tests and Node syntax validation. Repository CI has not yet reported a run. A GitHub branch write is not equivalent to a deployed or production-verified system.
