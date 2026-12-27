@@ -1,11 +1,22 @@
 """Proposal endpoint tests"""
+
 from datetime import datetime, timezone
-from decimal import Decimal
-from app.db.models.symbol import Symbol
-from app.db.models.strategy import Strategy
+
+from app.core.identity import OperatorPrincipal, get_current_principal
 from app.db.models.signal import Signal
+from app.db.models.strategy import Strategy
+from app.db.models.symbol import Symbol
+from app.main import app
+
+
 def test_create_proposal(client, db_session):
-    """Test proposal creation"""
+    """Test proposal creation under an explicitly authorized principal."""
+    app.dependency_overrides[get_current_principal] = lambda: OperatorPrincipal(
+        subject="proposal-writer",
+        role="operator",
+        capabilities=frozenset({"proposal:write"}),
+        issuer="https://identity.example.test",
+    )
     # Create dependencies
     symbol = Symbol(symbol="EURUSD", display_name="EUR/USD", asset_class="forex")
     db_session.add(symbol)
@@ -35,8 +46,16 @@ def test_create_proposal(client, db_session):
     assert response.status_code == 201
     data = response.json()
     assert data["proposal_status"] == "pending"
+
+
 def test_review_proposal(client, db_session):
-    """Test proposal review"""
+    """Test proposal review under an explicitly authorized principal."""
+    app.dependency_overrides[get_current_principal] = lambda: OperatorPrincipal(
+        subject="proposal-reviewer",
+        role="reviewer",
+        capabilities=frozenset({"proposal:write", "proposal:review"}),
+        issuer="https://identity.example.test",
+    )
     # Create dependencies
     symbol = Symbol(symbol="GBPUSD", display_name="GBP/USD", asset_class="forex")
     db_session.add(symbol)

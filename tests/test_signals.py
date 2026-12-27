@@ -1,10 +1,21 @@
 """Signal endpoint tests"""
+
 from datetime import datetime, timezone
-from decimal import Decimal
-from app.db.models.symbol import Symbol
+
+from app.core.identity import OperatorPrincipal, get_current_principal
 from app.db.models.strategy import Strategy
+from app.db.models.symbol import Symbol
+from app.main import app
+
+
 def test_create_signal(client, db_session):
-    """Test signal creation"""
+    """Test signal creation under an explicitly authorized principal."""
+    app.dependency_overrides[get_current_principal] = lambda: OperatorPrincipal(
+        subject="signal-writer",
+        role="operator",
+        capabilities=frozenset({"signal:write"}),
+        issuer="https://identity.example.test",
+    )
     # Create required dependencies
     symbol = Symbol(
         symbol="XAUUSD",
@@ -33,6 +44,8 @@ def test_create_signal(client, db_session):
     data = response.json()
     assert data["direction"] == "long"
     assert data["status"] == "active"
+
+
 def test_list_signals(client, db_session):
     """Test signal listing"""
     response = client.get("/signals")
