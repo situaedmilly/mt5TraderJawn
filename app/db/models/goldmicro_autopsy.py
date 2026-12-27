@@ -28,6 +28,11 @@ class GoldmicroAutopsy(Base):
     payload_sha256: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     source_payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     trading_case: Mapped[dict] = mapped_column(JSONB, nullable=False)
+
+    # Identity of the authenticated principal that first committed this evidence.
+    ingested_by_subject: Mapped[str] = mapped_column(String(200), nullable=False)
+    ingested_by_issuer: Mapped[str] = mapped_column(String(255), nullable=False)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
