@@ -15,9 +15,8 @@ class Settings(BaseSettings):
     environment: str = "development"
     secret_key: str = "change-this-in-production"
 
-    # Identity is verified against an externally issued HS256 JWT.
-    # No default secret is provided: protected operations fail closed.
-    auth_jwt_secret: str | None = None
+    # Public verification key only. The external identity issuer retains its private key.
+    auth_jwt_public_key: str | None = None
     auth_jwt_issuer: str = "ourself-identity"
     auth_jwt_audience: str = "ourself-trading-api"
 
