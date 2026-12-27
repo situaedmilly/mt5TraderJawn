@@ -39,6 +39,8 @@ def test_goldmicro_intake_is_idempotent_and_preserves_source(client):
     assert first.json()["id"] == second.json()["id"]
     assert first.json()["payload_sha256"] == second.json()["payload_sha256"]
     assert first.json()["source_payload"] == payload
+    assert first.json()["ingested_by_subject"] == "founder-001"
+    assert first.json()["ingested_by_issuer"] == "https://identity.example.test"
 
 
 def test_goldmicro_conflicting_identity_is_rejected_without_overwrite(client):
