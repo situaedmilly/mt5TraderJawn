@@ -3,9 +3,9 @@ from datetime import datetime, timedelta, timezone
 import jwt
 import pytest
 from fastapi import HTTPException
+from fastapi.security import HTTPAuthorizationCredentials
 
 from app.core import identity
-from app.core.config import get_settings
 
 
 class Settings:
@@ -31,8 +31,6 @@ def token(**overrides):
 
 def test_valid_token_resolves_verified_principal(monkeypatch):
     monkeypatch.setattr(identity, "get_settings", lambda: Settings())
-    from fastapi.security import HTTPAuthorizationCredentials
-
     principal = identity.get_current_principal(
         HTTPAuthorizationCredentials(scheme="Bearer", credentials=token())
     )
@@ -50,12 +48,10 @@ def test_missing_token_fails_closed(monkeypatch):
 
 def test_expired_token_is_rejected(monkeypatch):
     monkeypatch.setattr(identity, "get_settings", lambda: Settings())
+    expired = token(exp=datetime.now(timezone.utc) - timedelta(seconds=1))
     with pytest.raises(HTTPException) as error:
         identity.get_current_principal(
-            __import__("fastapi.security", fromlist=["HTTPAuthorizationCredentials"])
-            .HTTPAuthorizationCredentials(scheme="Bearer", credentials=token(
-                exp=datetime.now(timezone.utc) - timedelta(seconds=1)
-            ))
+            HTTPAuthorizationCredentials(scheme="Bearer", credentials=expired)
         )
     assert error.value.status_code == 401
 
@@ -63,6 +59,7 @@ def test_expired_token_is_rejected(monkeypatch):
 def test_unconfigured_identity_verifier_returns_service_unavailable(monkeypatch):
     class Unconfigured:
         auth_jwt_secret = None
+
     monkeypatch.setattr(identity, "get_settings", lambda: Unconfigured())
     with pytest.raises(HTTPException) as error:
         identity.get_current_principal(None)
