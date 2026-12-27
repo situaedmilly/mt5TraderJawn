@@ -236,3 +236,5 @@ Proposal review rows retain the verified subject, role, and issuer. Existing rev
 - `goldmicro:read` for GET /goldmicro/autopsies
 
 GOLDMICRO intake is immutable and idempotent on the pair `(source, source_trade_id)`. An exact payload replay returns the existing record; a changed payload under the same source identity returns HTTP 409 and leaves the original untouched. The list endpoint supports bounded `limit` and `offset`. Neither route creates execution authority.
+
+Each newly ingested GOLDMICRO record also captures the authenticated principal subject and issuer that first committed it. This provenance is separate from the imported trade source identity. Legacy rows remain nullable for compatibility; new intake writes both fields.
