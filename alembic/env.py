@@ -3,11 +3,10 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 import os
 import sys
-# Add parent directory to path
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app.core.config import get_settings
 from app.db.base import Base
-# Import all models to ensure they're registered
 from app.db.models.symbol import Symbol
 from app.db.models.strategy import Strategy
 from app.db.models.signal import Signal
@@ -15,15 +14,17 @@ from app.db.models.manual_trade_journal import ManualTradeJournal
 from app.db.models.trade_proposal import TradeProposal
 from app.db.models.proposal_review import ProposalReview
 from app.db.models.heartbeat import Heartbeat
+from app.db.models.goldmicro_autopsy import GoldmicroAutopsy
+
 config = context.config
 settings = get_settings()
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata
-# Override sqlalchemy.url with runtime setting
 config.set_main_option("sqlalchemy.url", str(settings.database_url))
+
+
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode."""
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
@@ -33,8 +34,9 @@ def run_migrations_offline() -> None:
     )
     with context.begin_transaction():
         context.run_migrations()
+
+
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode."""
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
@@ -44,6 +46,8 @@ def run_migrations_online() -> None:
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():
             context.run_migrations()
+
+
 if context.is_offline_mode():
     run_migrations_offline()
 else:
