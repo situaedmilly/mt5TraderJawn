@@ -1,10 +1,8 @@
-from datetime import datetime, timezone
 from typing import List
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from app.api.deps import DatabaseSession
 from app.core.identity import OperatorPrincipal, require_capability
