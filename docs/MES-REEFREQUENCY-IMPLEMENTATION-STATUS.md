@@ -26,6 +26,12 @@
 - Protocol-bound recurrence runner now validates each observation against the frozen protocol instrument, event signature, target/adverse thresholds, units, broad session scope (independent of its dated session ID), and validity interval; it returns the exact protocol digest alongside recurrence summaries. Independent calls to the lower-level analyzer remain available for generic statistical use, but protocol evaluation uses the bound runner.
 - Provenance metadata and explicit `execution_authority: false`.
 
+## Calendar source contract
+
+The CME Group Holiday and Trading Hours page is the authoritative reference entry point for Globex regular hours and holiday schedules: https://www.cmegroup.com/trading-hours. The page currently publishes a 2027 CME Globex holiday date-range schedule, but instructs users to select a specific date and filter by product to retrieve the corresponding trading-hours table. The broad annual date-range list is therefore not sufficient to populate exact MES open/close timestamps. CME also states that holiday schedules are subject to change and are usually finalized approximately two weeks before each holiday. Calendar ingestion must retain the product-filtered source result, retrieval timestamp, source/as-of date, and provisional/final state; never promote a date-range label into exact MES hours.
+
+Source reviewed: 2026-12-31.
+
 ## Doctrine preserved
 
 SPYGLITCH REEFREQUENCY remains the original SPY/options research doctrine. Its general loop remains OBSERVE → LOCATE → WAIT FOR MUTATION → WITNESS DISPLACEMENT → CAPTURE EVIDENCE → RESET. A wall is a concentration, not automatic support/resistance. TOUCH, BREAK, and ACCEPTANCE remain distinct states. The base observation layer is direction-neutral. The separately recorded weekly REEFREQUENCY overlay is bearish until disproven, prefers relief-rally rejection, and requires reclaim + hold + higher low before classifying a bullish reversal; absent confirmation, no trade. Keep that overlay separately versioned rather than silently embedding it in event detection. The November 5, 2026 SPY execution map is a dated single-session example, not a reusable threshold set or MES calibration. Historical ~$2 SPY displacement remains a research hypothesis, not a hardcoded MES target; target and adverse distances must be explicitly declared by each research protocol.
