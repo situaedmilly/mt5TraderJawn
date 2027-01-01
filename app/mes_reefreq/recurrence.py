@@ -20,6 +20,7 @@ class RecurrenceObservation:
     max_adverse_excursion: Decimal
     distance_unit: Literal["USD", "index_points"]
     evidence_id: str
+    session_scope: str = "UNSPECIFIED"
 
     def __post_init__(self) -> None:
         if self.observed_at.tzinfo is None or self.observed_at.utcoffset() is None:
@@ -36,7 +37,7 @@ class RecurrenceObservation:
             raise ValueError("direction must be up or down")
         if self.outcome not in ("target_first", "adverse_first", "unresolved"):
             raise ValueError("invalid first-passage outcome")
-        if not all(x.strip() for x in (self.event_key, self.session_id, self.evidence_id)):
+        if not all(x.strip() for x in (self.event_key, self.session_id, self.session_scope, self.evidence_id)):
             raise ValueError("event_key, session_id, and evidence_id are required")
         if min(self.target_distance, self.adverse_distance) <= 0:
             raise ValueError("target and adverse distances must be positive")
@@ -48,6 +49,7 @@ class RecurrenceSummary:
     instrument: str
     event_key: str
     session_id: str
+    session_scope: str
     contract_month: str | None
     direction: str
     target_distance: Decimal
@@ -96,7 +98,7 @@ def analyze_recurrence(
         raise ValueError("min_occurrences must be at least two")
     groups: dict[tuple, list[RecurrenceObservation]] = defaultdict(list)
     for item in observations:
-        key = (item.instrument, item.event_key, item.session_id, item.contract_month,
+        key = (item.instrument, item.event_key, item.session_id, item.session_scope, item.contract_month,
                item.direction, item.target_distance, item.adverse_distance, item.distance_unit)
         groups[key].append(item)
     summaries = []
@@ -119,8 +121,8 @@ def analyze_recurrence(
         mean_mfe = sum((x.max_favorable_excursion for x in ordered), Decimal("0")) / Decimal(len(ordered))
         mean_mae = sum((x.max_adverse_excursion for x in ordered), Decimal("0")) / Decimal(len(ordered))
         summaries.append(RecurrenceSummary(
-            instrument=key[0], event_key=key[1], session_id=key[2], contract_month=key[3],
-            direction=key[4], target_distance=key[5], adverse_distance=key[6], distance_unit=key[7],
+            instrument=key[0], event_key=key[1], session_id=key[2], session_scope=key[3], contract_month=key[4],
+            direction=key[5], target_distance=key[6], adverse_distance=key[7], distance_unit=key[8],
             total_occurrences=len(ordered), qualifying_window_occurrences=len(cluster),
             recurrent=len(cluster) >= min_occurrences,
             window_start=cluster[0].observed_at if cluster else None,
@@ -132,4 +134,4 @@ def analyze_recurrence(
             mean_mfe=mean_mfe, mean_mae=mean_mae,
             evidence_ids=tuple(x.evidence_id for x in ordered),
         ))
-    return tuple(sorted(summaries, key=lambda x: (x.instrument, x.event_key, x.session_id, x.direction)))
+    return tuple(sorted(summaries, key=lambda x: (x.instrument, x.event_key, x.session_id, x.session_scope, x.direction)))

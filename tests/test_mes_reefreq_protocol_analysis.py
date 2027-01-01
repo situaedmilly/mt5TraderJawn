@@ -28,13 +28,13 @@ class TestProtocolBoundRecurrence(unittest.TestCase):
         )
         self.observations = [
             RecurrenceObservation("MES", "TOUCH_BREAK_ACCEPTANCE",
-                datetime(2026, 6, 1, 14, 0, tzinfo=timezone.utc), "RTH", "MESZ6",
+                datetime(2026, 6, 1, 14, 0, tzinfo=timezone.utc), "MES-2026-06-01-RTH", "MESZ6",
                 "up", "target_first", Decimal("8"), Decimal("4"), Decimal("9"),
-                Decimal("2"), "index_points", "e-1"),
+                Decimal("2"), "index_points", "e-1", "RTH"),
             RecurrenceObservation("MES", "TOUCH_BREAK_ACCEPTANCE",
-                datetime(2026, 6, 1, 14, 5, tzinfo=timezone.utc), "RTH", "MESZ6",
+                datetime(2026, 6, 1, 14, 5, tzinfo=timezone.utc), "MES-2026-06-01-RTH", "MESZ6",
                 "up", "adverse_first", Decimal("8"), Decimal("4"), Decimal("3"),
-                Decimal("4"), "index_points", "e-2"),
+                Decimal("4"), "index_points", "e-2", "RTH"),
         ]
 
     def test_uses_protocol_window_and_minimum_and_returns_digest(self):
@@ -46,9 +46,9 @@ class TestProtocolBoundRecurrence(unittest.TestCase):
     def test_rejects_mismatched_instrument(self):
         changed = list(self.observations)
         changed[0] = RecurrenceObservation(
-            "SPY", "TOUCH_BREAK_ACCEPTANCE", changed[0].observed_at, "RTH", None,
+            "SPY", "TOUCH_BREAK_ACCEPTANCE", changed[0].observed_at, "MES-2026-06-01-RTH", None,
             "up", "target_first", Decimal("8"), Decimal("4"), Decimal("9"),
-            Decimal("2"), "USD", "e-1")
+            Decimal("2"), "USD", "e-1", "RTH")
         with self.assertRaisesRegex(ValueError, "instrument"):
             analyze_protocol_recurrence(self.protocol, changed)
 
@@ -57,7 +57,7 @@ class TestProtocolBoundRecurrence(unittest.TestCase):
             ("event_key", "OTHER", "event signature"),
             ("target_distance", Decimal("9"), "target distance"),
             ("adverse_distance", Decimal("5"), "adverse distance"),
-            ("session_id", "ETH", "session scope"),
+            ("session_scope", "ETH", "session scope"),
         ):
             changed = list(self.observations)
             original = changed[0]

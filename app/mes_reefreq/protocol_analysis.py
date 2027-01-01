@@ -38,7 +38,7 @@ def analyze_protocol_recurrence(
             raise ValueError("observation adverse distance does not match research protocol")
         if item.distance_unit != protocol.outcome_unit:
             raise ValueError("observation distance unit does not match research protocol")
-        if item.session_id != protocol.session_scope:
+        if item.session_scope != protocol.session_scope:
             raise ValueError("observation session scope does not match research protocol")
         if not protocol.applies_at(item.observed_at):
             raise ValueError("observation timestamp is outside protocol validity window")

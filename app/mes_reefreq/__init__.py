@@ -10,6 +10,7 @@ from .events import EventKind, StructuralObservation, EventAssessment, assess_st
 from .outcomes import PriceSample, FirstPassageResult, evaluate_first_passage
 from .marketdata import Instrument, MarketEventType, MarketDataRecord, validate_market_batch
 from .contracts import ContractWindow, ContractSelection, select_mes_contract
+from .calendar import ScheduleStatus, SessionWindow, SessionResolution, resolve_session
 from .recurrence import RecurrenceObservation, RecurrenceSummary, analyze_recurrence
 from .pairing import pair_spy_mes, pair_spx_mes_basis
 from .provider import (DatasetDescriptor, SymbolResolution, EntitlementState, Entitlement, ProviderRequest, ProviderPreflight, DatabentoAdapter)
@@ -25,6 +26,7 @@ __all__ = [
     "PriceSample", "FirstPassageResult", "evaluate_first_passage",
     "Instrument", "MarketEventType", "MarketDataRecord", "validate_market_batch",
     "ContractWindow", "ContractSelection", "select_mes_contract",
+    "ScheduleStatus", "SessionWindow", "SessionResolution", "resolve_session",
     "RecurrenceObservation", "RecurrenceSummary", "analyze_recurrence",
     "pair_spy_mes", "pair_spx_mes_basis",
     "DatasetDescriptor", "SymbolResolution", "EntitlementState", "Entitlement", "ProviderRequest", "ProviderPreflight", "DatabentoAdapter",
